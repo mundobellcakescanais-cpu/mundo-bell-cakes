@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mundo Bell Cakes Automacao</title>
   <style>
@@ -23,6 +24,18 @@
       <li><a href="termos.html">Termos de Serviço</a></li>
       <li><a href="privacidade.html">Política de Privacidade</a></li>
     </ul>
+    <p id="login" hidden>Login recebido. <a id="continuar">Continuar no computador</a></p>
   </main>
+  <script>
+    // Retorno do login do TikTok: repassa os dados ao programa aberto neste computador.
+    const dados = new URLSearchParams(location.search);
+    if (dados.has("state") && (dados.has("code") || dados.has("error"))) {
+      const destino = "http://127.0.0.1:3455/callback/" + location.search;
+      document.getElementById("continuar").href = destino;
+      document.getElementById("login").hidden = false;
+      history.replaceState(null, "", location.pathname);
+      location.replace(destino);
+    }
+  </script>
 </body>
 </html>
